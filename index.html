@@ -1,1 +1,274 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punjab Satta King Fast</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f1f1f1;
+ color:#111;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#ed2424;
+ color:white;
+ text-align:center;
+ padding:15px 5px;
+ font-size:25px;
+ font-weight:bold;
+}
+.tagline{
+ background:#eaffed;
+ color:#17266b;
+ text-align:center;
+ padding:12px 3px;
+ font-size:19px;
+ font-weight:bold;
+}
+.date-title{
+ background:#29c99a;
+ color:white;
+ text-align:center;
+ padding:14px 5px;
+ font-size:20px;
+ font-weight:bold;
+}
+.columns{
+ background:#414141;
+ color:white;
+ display:grid;
+ grid-template-columns:1fr 65px 65px;
+ padding:12px 8px;
+ font-size:17px;
+ text-align:center;
+}
+.columns span:first-child{text-align:left}
+.game{
+ background:white;
+ margin:7px 7px;
+ border:1px solid #ccc;
+}
+.game-name{
+ background:#18aa55;
+ color:white;
+ padding:10px 12px;
+ font-size:20px;
+ font-weight:bold;
+}
+.game-data{
+ display:grid;
+ grid-template-columns:1fr 65px 65px;
+ align-items:center;
+ padding:10px 8px;
+ font-size:17px;
+}
+.game-data.today{background:#ffc900}
+.result{
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+}
+.record-link{
+ color:#1764c5;
+ text-decoration:underline;
+ cursor:pointer;
+ font-size:16px;
+ margin-left:8px;
+}
+.record{
+ display:none;
+ margin:12px 7px;
+ background:white;
+ border:1px solid #bbb;
+}
+.record h2{
+ background:#29c99a;
+ color:white;
+ text-align:center;
+ margin:0;
+ padding:13px 5px;
+ font-size:21px;
+}
+.record table{
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+ text-align:center;
+}
+.record th{
+ background:#ffc900;
+ padding:10px 2px;
+ font-size:15px;
+}
+.record td{
+ border:1px solid #ccc;
+ height:42px;
+ font-size:18px;
+}
+.record td:first-child{
+ color:#d71920;
+ font-weight:bold;
+}
+.back{
+ background:#414141;
+ color:white;
+ padding:12px;
+ text-align:center;
+ cursor:pointer;
+ font-size:17px;
+}
+.all-records{
+ background:#0865ec;
+ color:white;
+ text-align:center;
+ padding:16px 8px;
+ margin:12px 7px;
+ font-size:19px;
+ font-weight:bold;
+ cursor:pointer;
+}
+footer{
+ background:#18aa55;
+ color:white;
+ text-align:center;
+ padding:14px;
+ font-size:20px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>Punjab Satta King Fast</header>
+
+<div class="tagline">Daily Result Chart</div>
+
+<div id="home">
+
+<div class="date-title">
+Daily Results
+</div>
+
+<div class="columns">
+<span>Games List</span>
+<span>Today</span>
+<span>Last Day</span>
+</div>
+
+<div id="games"></div>
+
+<div class="all-records" onclick="showAllRecords()">
+Show All 7 Games Records
+</div>
+
+</div>
+
+<div id="records"></div>
+
+<footer>Punjab Satta King Fast</footer>
+
+<script>
+const games=[
+"Jalandhar",
+"Ludhiana",
+"Amritsar",
+"Dubai",
+"Bahrain",
+"Saudi Arabia",
+"Oman"
+];
+
+const container=document.getElementById("games");
+const records=document.getElementById("records");
+
+games.forEach((game,index)=>{
+
+let card=document.createElement("div");
+card.className="game";
+
+card.innerHTML=`
+<div class="game-name">${game.toUpperCase()}</div>
+<div class="game-data today">
+<div>
+Record
+<span class="record-link"
+onclick="openRecord(${index})">Record Chart</span>
+</div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+`;
+
+container.appendChild(card);
+
+let section=document.createElement("div");
+section.className="record";
+section.id="record-"+index;
+
+let table=`
+<h2>${game} Result Chart</h2>
+<table>
+<thead>
+<tr>
+<th>DATE</th>
+<th>RESULT</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+for(let day=1;day<=31;day++){
+table+=`
+<tr>
+<td>${String(day).padStart(2,"0")}</td>
+<td>--</td>
+</tr>
+`;
+}
+
+table+=`</tbody></table>
+<div class="back" onclick="goHome()">Back to Games List</div>`;
+
+section.innerHTML=table;
+records.appendChild(section);
+
+});
+
+function openRecord(index){
+document.getElementById("home").style.display="none";
+records.style.display="block";
+
+document.querySelectorAll(".record").forEach(el=>{
+el.style.display="none";
+});
+
+document.getElementById("record-"+index).style.display="block";
+window.scrollTo(0,0);
+}
+
+function goHome(){
+records.style.display="none";
+document.getElementById("home").style.display="block";
+window.scrollTo(0,0);
+}
+
+function showAllRecords(){
+document.getElementById("home").style.display="none";
+records.style.display="block";
+
+document.querySelectorAll(".record").forEach(el=>{
+el.style.display="block";
+});
+window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
+
