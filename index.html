@@ -1,125 +1,161 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1">  
-<title>Punjab Satta King Fast</title>  
-<style>  
-*{box-sizing:border-box}  
-body{margin:0;background:#f1f1f1;font-family:Arial;color:#111}  
-header{background:#ed2424;color:white;text-align:center;padding:17px 5px;font-size:24px;font-weight:bold}  
-.title{background:#29c99a;color:white;text-align:center;padding:14px 5px;font-size:21px}  
-.head{background:#414141;color:white;display:grid;grid-template-columns:1fr 65px 65px;padding:12px 10px;font-size:17px}  
-.head span:not(:first-child){text-align:center}  
-.game{background:white;border:1px solid #ccc;margin:0 7px}  
-.game-name{font-size:20px;padding:11px 12px;font-weight:bold}  
-.game-data{display:grid;grid-template-columns:1fr 65px 65px;align-items:center;padding:10px}  
-.game-data.today{background:#ffc900}  
-.result{text-align:center;font-size:25px;font-weight:bold}  
-.record-link{color:#1764c5;text-decoration:underline;font-size:15px;cursor:pointer}  
-.section{margin-top:18px}  
-.chart-title{background:#29c99a;color:white;text-align:center;padding:14px 5px;font-size:21px}  
-.table-wrap{overflow-x:auto;background:white}  
-table{border-collapse:collapse;width:100%;min-width:650px;table-layout:fixed;text-align:center}  
-th{background:#ffc900;font-size:16px;font-weight:normal;padding:12px 3px}  
-td{border:1px solid #ccc;height:43px;font-size:18px}  
-td:first-child{color:#d71920;font-weight:bold}  
-th,td{border:1px solid #ccc}  
-footer{background:#29c99a;color:white;text-align:center;padding:15px;margin-top:20px}  
-.back{background:#414141;color:white;text-align:center;padding:13px;cursor:pointer}  
-</style>  
-</head>  
-<body>  <header>Punjab Satta King Fast</header>  <div class="title">Daily Result Chart</div>  <div class="head">  
-<span>Games List</span>  
-<span>Today</span>  
-<span>Last Day</span>  
-</div>  <div id="games"></div>  <div class="section" id="combined">  
-<div class="chart-title" id="chartTitle">  
-Punjab Satta King Fast Record Chart  
-</div>  
-<div class="table-wrap">  
-<table>  
-<thead>  
-<tr>  
-<th>DATE</th>  
-<th>JAL</th>  
-<th>LUD</th>  
-<th>AMR</th>  
-<th>DUB</th>  
-<th>BAH</th>  
-<th>SAU</th>  
-<th>OMA</th>  
-</tr>  
-</thead>  
-<tbody id="chartBody"></tbody>  
-</table>  
-</div>  
-<div class="back" onclick="window.scrollTo(0,0)">  
-Back to Top  
-</div>  
-</div>  <footer>Punjab Satta King Fast</footer>  <script>  
-const games=[  
-"JALANDHAR",  
-"LUDHIANA",  
-"AMRITSAR",  
-"DUBAI",  
-"BAHRAIN",  
-"SAUDI ARABIA",  
-"OMAN"  
-];  
-  
-const shortNames=["JAL","LUD","AMR","DUB","BAH","SAU","OMA"];  
-  
-const results=games.map(()=>({  
-today:"--",  
-last:"--",  
-history:{}  
-}));  
-  
-const gameBox=document.getElementById("games");  
-  
-games.forEach((name,i)=>{  
-const card=document.createElement("div");  
-card.className="game";  
-card.innerHTML=`  
-<div class="game-name">${name}</div>  
-<div class="game-data ${i===0?'today':''}">  
-<div>  
-at Result Time  
-<br>  
-<span class="record-link" onclick="goChart(${i})">Record Chart</span>  
-</div>  
-<div class="result">${results[i].today}</div>  
-<div class="result">${results[i].last}</div>  
-</div>`;  
-gameBox.appendChild(card);  
-});  
-  
-const now=new Date();  
-const month=now.toLocaleString("en-US",{month:"long"});  
-const year=now.getFullYear();  
-const days=new Date(year,now.getMonth()+1,0).getDate();  
-  
-document.getElementById("chartTitle").textContent=  
-"Punjab Satta King Fast Result Chart of "+month+" "+year;  
-  
-const body=document.getElementById("chartBody");  
-  
-for(let d=1;d<=days;d++){  
-let tr=document.createElement("tr");  
-let html=`<td>${String(d).padStart(2,"0")}</td>`;  
-  
-results.forEach((game,i)=>{  
-html+=`<td>${game.history[d]||"--"}</td>`;  
-});  
-  
-tr.innerHTML=html;  
-body.appendChild(tr);  
-}  
-  
-function goChart(i){
-document.getElementById("chartTitle").textContent=
-"Punjab Satta King Fast Record Chart";
-document.getElementById("combined").scrollIntoView({
-behavior:"smooth"
-});
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punjab Satta King Fast</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1f1;font-family:Arial,sans-serif;color:#111}
+header{background:#ed2424;color:white;text-align:center;padding:17px 5px;font-size:24px;font-weight:bold}
+.title{background:#29c99a;color:white;text-align:center;padding:14px 5px;font-size:21px}
+.head{background:#414141;color:white;display:grid;grid-template-columns:1fr 75px 75px;padding:12px 10px;font-size:17px}
+.head span:not(:first-child){text-align:center}
+.game{background:white;border:1px solid #ccc;margin:0 7px}
+.game-name{font-size:20px;padding:11px 12px;font-weight:bold}
+.game-data{display:grid;grid-template-columns:1fr 75px 75px;align-items:center;padding:10px;min-height:65px}
+.game-data.today{background:#ffc900}
+.result{text-align:center;font-size:25px;font-weight:bold}
+.record-link{color:#1764c5;text-decoration:underline;font-size:15px;cursor:pointer}
+.section{margin-top:18px}
+.chart-title{background:#29c99a;color:white;text-align:center;padding:14px 5px;font-size:21px}
+.table-wrap{width:100%;overflow-x:auto;background:white;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:760px;text-align:center}
+th{background:#ffc900;font-size:16px;font-weight:normal;padding:12px 3px}
+td{border:1px solid #ccc;height:43px;font-size:18px}
+th,td{border:1px solid #ccc}
+td:first-child{color:#d71920;font-weight:bold}
+.back{background:#414141;color:white;text-align:center;padding:13px;cursor:pointer}
+footer{background:#29c99a;color:white;text-align:center;padding:15px;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<header>Punjab Satta King Fast</header>
+
+<div class="title">Daily Result Chart</div>
+
+<div class="head">
+<span>Games List</span>
+<span>Today</span>
+<span>Last Day</span>
+</div>
+
+<div class="game">
+<div class="game-name">JALANDHAR</div>
+<div class="game-data today">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">LUDHIANA</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">AMRITSAR</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">DUBAI</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">BAHRAIN</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">SAUDI ARABIA</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="game">
+<div class="game-name">OMAN</div>
+<div class="game-data">
+<div>at Result Time<br><a class="record-link" href="#combined">Record Chart</a></div>
+<div class="result">--</div>
+<div class="result">--</div>
+</div>
+</div>
+
+<div class="section" id="combined">
+
+<div class="chart-title">
+Punjab Satta King Fast Record Chart
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>DATE</th>
+<th>JAL</th>
+<th>LUD</th>
+<th>AMR</th>
+<th>DUB</th>
+<th>BAH</th>
+<th>SAU</th>
+<th>OMA</th>
+</tr>
+</thead>
+<tbody id="chartBody"></tbody>
+</table>
+</div>
+
+<div class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+Back to Top
+</div>
+
+</div>
+
+<footer>Punjab Satta King Fast</footer>
+
+<script>
+const now = new Date();
+const year = now.getFullYear();
+const month = now.getMonth();
+const days = new Date(year, month + 1, 0).getDate();
+
+const body = document.getElementById("chartBody");
+
+for(let d = 1; d <= days; d++){
+  const row = document.createElement("tr");
+  row.innerHTML =
+    "<td>" + String(d).padStart(2,"0") + "</td>" +
+    "<td>--</td><td>--</td><td>--</td>" +
+    "<td>--</td><td>--</td><td>--</td><td>--</td>";
+  body.appendChild(row);
+}
+</script>
+
+</body>
+</html>
