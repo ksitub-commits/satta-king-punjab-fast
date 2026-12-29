@@ -1,0 +1,9 @@
+
+name = "punjab-satta-king-admin"
+main = "admin-worker.js"
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "PUNJAB_DB"
+database_name = "punjab-satta-results"
+database_id = "b5529164-4af2-4907-aca1-cd0dd98bbbf9"
