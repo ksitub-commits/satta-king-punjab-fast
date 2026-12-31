@@ -18,6 +18,9 @@ const PERIODS = {
   "10y": 120
 };
 
+const SITE_URL =
+  "https://satta-king-punjab-fast.punjabsattakingfast.workers.dev";
+
 function indiaDate(offset = 0) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
@@ -43,7 +46,8 @@ function json(data, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": "*"
     }
   });
 }
@@ -51,6 +55,7 @@ function json(data, status = 200) {
 function subtractMonths(date, months) {
   const [y, m, d] = date.split("-").map(Number);
   const target = new Date(Date.UTC(y, m - 1 - months, 1));
+
   const last = new Date(Date.UTC(
     target.getUTCFullYear(),
     target.getUTCMonth() + 1,
@@ -75,6 +80,35 @@ export default {
       });
     }
 
+    if (url.pathname === "/robots.txt") {
+      return new Response(
+        "User-agent: *\nAllow: /\nSitemap: " +
+        SITE_URL + "/sitemap.xml\n",
+        {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          }
+        }
+      );
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+  </url>
+</urlset>`;
+
+      return new Response(sitemap, {
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=3600"
+        }
+      });
+    }
+
     if (url.pathname === "/api/results") {
       try {
         if (!env.PUNJAB_DB) {
@@ -87,6 +121,7 @@ export default {
         const today = indiaDate();
         const yesterday = indiaDate(-1);
         const period = url.searchParams.get("period") || "10y";
+
         const startDate = subtractMonths(
           today,
           PERIODS[period] || 120
